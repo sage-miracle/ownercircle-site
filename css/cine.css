@@ -908,3 +908,54 @@ html{ scrollbar-width:thin; scrollbar-color:#3a342e var(--bg); }
 @media (max-width:900px){ .paper{ padding-top:clamp(40px,8vw,56px) !important; } .paper__head{ padding-right:0; } }
 /* 합류 안내 첫 화면 위촉장 삭제(2026-10-16 대표님) */
 .desk--recruit ~ .open__hero .h-xl{ max-width:none; }
+
+/* ---------- 교정(2026-12-23): 틀은 그대로, 색·크기·오류만 ---------- */
+/* 바탕을 중립 검정에서 사진 속 월넛 그늘 색으로. 사진과 바탕이 한 방처럼 이어진다 */
+:root{ --bg:#1c120c; --bg-2:#291a11; --ink:#f2ebe0; --ink-soft:#d0c3b4; --dim:#ab9b8c; --line:rgba(242,235,224,.16); --line-2:rgba(242,235,224,.32); }
+.nav.is-scrolled{ background:#1c120c; backdrop-filter:none; }
+.nav__brand span{ font-size:13px; letter-spacing:.06em; } .nav__links{ font-size:15px; } .nav__cta{ font-size:15px; }
+/* 첫 화면: 낮 사진을 밤처럼 덮던 그늘을 걷는다 */
+.desk--day::after{ background:linear-gradient(90deg, rgba(28,18,12,.86) 0%, rgba(28,18,12,.66) 34%, rgba(28,18,12,.12) 62%, rgba(28,18,12,0) 100%), linear-gradient(180deg, rgba(28,18,12,0) 72%, #1c120c 100%); }
+.desk--day::before{ background:linear-gradient(180deg, rgba(28,18,12,.62), rgba(28,18,12,0)); height:130px; }
+@media (max-width:900px){ .desk--day::after{ background:linear-gradient(180deg, rgba(28,18,12,0) 0%, rgba(28,18,12,.1) 24%, rgba(28,18,12,.8) 50%, #1c120c 100%); } }
+.ch--reply{ background-image:linear-gradient(180deg, rgba(28,18,12,.5), rgba(28,18,12,.1) 25%, rgba(28,18,12,.1) 75%, rgba(28,18,12,.55)), url(../assets/reply-desk-d.jpg); }
+@media (max-width:900px){ .ch--reply{ background-image:linear-gradient(180deg, rgba(28,18,12,.45), rgba(28,18,12,.05) 25%, rgba(28,18,12,.05) 75%, rgba(28,18,12,.5)), url(../assets/reply-desk-m.jpg); } }
+.bb, .notepad{ background:linear-gradient(160deg, #2e1e14, #1f140d 70%); }
+.notepad::before{ display:none; }
+/* 비어 있던 간격 */
+.ch{ padding:clamp(76px,9vw,124px) 0; } .ch--pin{ padding:0; } #ways > .wrap{ padding-bottom:clamp(76px,9vw,124px); }
+.ch--open{ padding:150px 0 110px; } @media (max-width:900px){ .ch--open{ padding:200px 0 76px; } }
+/* 글자: 본문 17.5, 작은 글씨도 14 아래로 내려가지 않게 */
+.cols, .profile__lead, .talk__a p, .bb__body p{ font-size:17.5px; } .ways__list p{ font-size:16.5px; } .ways__list h3 span{ font-size:14px; }
+.fn, .small, .talk__who, .reply label, .reply__note, .paper__head span, .profile__name small, .profile__sub, .colophon{ font-size:14.5px; letter-spacing:.02em; } .talk__lead{ font-size:16.5px; } .scroll-hint{ display:none; }
+.talk__item summary, .talk__a{ grid-template-columns:104px 1fr 28px; } @media (max-width:760px){ .talk__item summary, .talk__a{ grid-template-columns:1fr 28px; } }
+.profile .career{ font-size:16.5px; gap:15px; } .career b{ font-weight:600; color:var(--ink); } .career small{ display:block; margin-top:1px; font-size:14.5px; color:var(--dim); }
+/* 블랙 브리핑: 2주·12개월·30일 */
+.bb__terms{ margin:30px 0 0; } .bb__terms div{ display:grid; grid-template-columns:104px minmax(0,1fr); gap:0 16px; padding:19px 0 18px; border-top:1px solid var(--line-2); }
+.bb__terms dt{ font-family:var(--serif); font-size:23px; line-height:1.5; color:var(--ink); } .bb__terms dd{ margin:0; font-size:17px; line-height:1.8; color:var(--ink-soft); }
+.bb .bb__fee{ margin-top:2px; } .bb__back{ margin-top:12px; font-size:17px; line-height:1.8; color:var(--ink-soft); } .bb__back strong{ color:var(--lamp); font-weight:600; } .bb__back small{ display:block; margin-top:4px; font-size:14.5px; color:var(--dim); } .nb{ white-space:nowrap; }
+@media (max-width:600px){ .bb__terms div{ grid-template-columns:70px minmax(0,1fr); gap:0 10px; } .bb__terms dt{ font-size:19px; } .bb__terms dd, .bb__back{ font-size:16.5px; } }
+/* 멤버십 이름표가 오른쪽 끝까지 늘어나던 것 */
+.plan > .plan__badge{ position:absolute; z-index:3; top:-15px; left:30px; font-size:14px; letter-spacing:0; padding:4px 13px; line-height:1.6; }
+.plan--blk .plan__badge{ background:#0b0806; color:var(--lamp); border-color:rgba(240,199,137,.6); }
+.plan__desc{ font-size:16.5px; } .plan li{ font-size:16.5px; line-height:1.6; } .plan--lite .plan__desc, .plan--lite .plan__price small{ color:#54483c; } .plan--std .plan__desc, .plan--std .plan__price small{ color:#3b2d10; }
+/* 첫 화면 글씨가 사진 뒤로 깔리던 것: 지금까지는 등장 연출이 돌 때만 앞으로 나왔고, '동작 줄이기'를 켠 기기에서는 제목과 버튼이 안 보였다 */
+.open__hero{ position:relative; z-index:2; }
+.still .notepad::after, .still .ways__counter{ display:none; } .still .ways__photos{ margin-top:36px; }
+/* 신청서: 흐리던 보기 글과 줄바꿈 */
+.reply input{ font-size:18px; } .reply input::placeholder{ color:#5f5346; opacity:1; } .reply label{ color:#4a3f34; } .reply__note{ color:#5f5546; line-height:1.65; } .paper__head span{ white-space:nowrap; }
+@media (max-width:900px){ .h-l .en{ display:block; } }
+.namecard__cap{ margin-top:22px; }
+.colophon__links{ display:flex; flex-wrap:wrap; justify-content:center; gap:4px 22px; margin:18px 0 22px !important; } .colophon__links a{ padding:6px 0; color:var(--ink-soft); } @media (max-width:900px){ .colophon p a{ display:inline-flex; align-items:center; min-height:44px; } } .colophon a:hover{ color:var(--lamp); }
+.plan__price small{ font-size:16px; } .plan--blk{ background:linear-gradient(165deg, rgba(8,6,4,.42), rgba(8,6,4,.62)), url(../assets/tex-marble.jpg) center/cover !important; } .plan--blk .plan__desc, .plan--blk .plan__price small{ color:#e2d6c6; }
+.plan--std{ background:linear-gradient(165deg, rgba(255,246,222,.3), rgba(255,240,205,.26) 45%, rgba(255,238,200,.46)), url(../assets/tex-gold.jpg) center/cover !important; } .plan--std li{ color:#1f1606; }
+/* 합류 안내 첫 화면도 같은 바탕색으로 이어지게 */
+.desk--recruit::after{ background:linear-gradient(90deg, rgba(28,18,12,.86) 0%, rgba(28,18,12,.6) 38%, rgba(28,18,12,.1) 72%), linear-gradient(180deg, rgba(28,18,12,0) 64%, #1c120c 100%); }
+@media (max-width:900px){ .desk--recruit::after{ background:linear-gradient(180deg, rgba(28,18,12,.05) 0%, rgba(28,18,12,.62) 46%, #1c120c 100%); } }
+/* 첫 화면 설명글이 책상 위 전화기와 겹치지 않게, 낮은 노트북 화면에서도 버튼이 보이게 */
+@media (min-width:901px){ .desk--day ~ .open__hero .lead{ max-width:28em; } }
+@media (min-width:901px) and (max-height:760px){ .ch--open{ padding:104px 0 48px; } .open__hero .h-xl{ font-size:47px; margin-bottom:20px; } .open__hero .actions{ margin-top:26px; } }
+/* 명함 사진과 그 아래 글의 왼쪽 끝을 맞춘다 */
+.namecard-photo{ max-width:none; margin-left:0; margin-right:0; }
+/* 지원서: 체크 칸이 글자 위로 올라가 있던 것 */
+.reply .reply__checks label{ flex-direction:row; align-items:center; gap:8px; font-size:15.5px; min-height:40px; } .reply__checks legend{ font-size:14.5px; letter-spacing:.02em; } .reply__checks input[type="checkbox"]{ width:18px; height:18px; }

@@ -47,6 +47,7 @@
 
   /* ---- 연출 없이 보여주기 (GSAP 없음 / 모션 축소) ---- */
   const showAll = () => {
+    document.documentElement.classList.add('still');
     document.querySelectorAll('.rv, .rv-stagger > *').forEach(el => el.style.opacity = 1);
     const hero = document.querySelector('.open__hero'); if (hero) hero.style.opacity = 1;
     const desk = document.querySelector('.desk'); if (desk) desk.style.opacity = 1;
@@ -202,7 +203,7 @@
         };
         setActive(0);
         ScrollTrigger.create({
-          trigger: '#ways .pin', start: 'top top', end: () => '+=' + items.length * window.innerHeight * 0.55,
+          trigger: '#ways .pin', start: 'top top', end: () => '+=' + items.length * window.innerHeight * 0.3,
           pin: true, scrub: true, anticipatePin: 1,
           onUpdate: st => setActive(Math.min(items.length - 1, Math.floor(st.progress * items.length)))
         });
